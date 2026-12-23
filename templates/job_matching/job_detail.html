@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% block title %}Job Details - HireTrack{% endblock %}
+{% block content %}
+<h2>Job Details</h2>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4>{{ job.job_role }}</h4>
+                <span class="badge bg-primary float-end">{{ job.company }}</span>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-4"><strong>Company:</strong> {{ job.company }}</div>
+                    <div class="col-md-4"><strong>Location:</strong> {{ job.location }}</div>
+                    <div class="col-md-4"><strong>Package:</strong> {{ job.package }}</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-4"><strong>Experience:</strong> {{ job.experience }}</div>
+                    <div class="col-md-4"><strong>Work Mode:</strong> {{ job.work_mode }}</div>
+                    <div class="col-md-4"><strong>Source:</strong> {{ job.source }}</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-4"><strong>Posted:</strong> {{ job.posted_date }}</div>
+                    <div class="col-md-4"><strong>Verification:</strong> <span class="badge bg-info">{{ job.verification_status }}</span></div>
+                    <div class="col-md-4"><strong>Compatibility:</strong> {{ job.compatibility_score }}/100</div>
+                </div>
+                
+                <h5>Job Description</h5>
+                <p>{{ job.job_description }}</p>
+                
+                <h5>Matching Skills</h5>
+                {% if job.matching_skills %}
+                    {% for skill in job.matching_skills %}
+                        <span class="badge bg-success">{{ skill }}</span>
+                    {% endfor %}
+                {% else %}
+                    <span class="text-muted">No matching skills data</span>
+                {% endif %}
+                
+                <h5>Skill Gaps</h5>
+                {% if job.skill_gaps %}
+                    {% for gap in job.skill_gaps %}
+                        <span class="badge bg-warning">{{ gap }}</span>
+                    {% endfor %}
+                {% else %}
+                    <span class="text-muted">No skill gaps identified</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header"><h5>Compatibility Score</h5></div>
+            <div class="card-body">
+                {% if match_score %}
+                    <div class="text-center mb-3">
+                        <div class="display-4 fw-bold text-primary">{{ match_score.total_score }}</div>
+                        <div class="text-muted">{{ match_score.compatibility_label }}</div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6"><small>Technical Skills</small></div>
+                        <div class="col-6"><span class="badge bg-primary">{{ match_score.technical_skill_score }}/35</span></div>
+                        <div class="col-6"><small>Experience</small></div>
+                        <div class="col-6"><span class="badge bg-primary">{{ match_score.experience_score }}/25</span></div>
+                        <div class="col-6"><small>Responsibilities</small></div>
+                        <div class="col-6"><span class="badge bg-primary">{{ match_score.responsibilities_score }}/15</span></div>
+                        <div class="col-6"><small>Salary</small></div>
+                        <div class="col-6"><span class="badge bg-primary">{{ match_score.salary_score }}/10</span></div>
+                        <div class="col-6"><small>Company</small></div>
+                        <div class="col-6"><span class="badge bg-primary">{{ match_score.company_score }}/10</span></div>
+                        <div class="col-6"><small>Growth</small></div>
+                        <div class="col-6"><span class="badge bg-primary">{{ match_score.growth_score }}/5</span></div>
+                    </div>
+                {% else %}
+                    <p class="text-muted">Score not calculated.</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="card mt-4">
+            <div class="card-header"><h5>Apply</h5></div>
+            <div class="card-body">
+                {% if job.application_link %}
+                    <a href="{{ job.application_link }}" target="_blank" class="btn btn-primary w-100 mb-2">
+                        <i class="fas fa-external-link-alt me-2"></i>Apply on Company Website
+                    </a>
+                {% else %}
+                    <p class="text-muted">No application link available.</p>
+                {% endif %}
+                {% if not is_saved %}
+                    <a href="{% url 'job_matching:save_job' job.id %}" class="btn btn-outline-success w-100">
+                        <i class="fas fa-bookmark me-2"></i>Save Job
+                    </a>
+                {% else %}
+                    <a href="{% url 'job_matching:unsave_job' job.id %}" class="btn btn-outline-danger w-100">
+                        <i class="fas fa-trash me-2"></i>Remove from Saved
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

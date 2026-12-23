@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %}Profile - HireTrack{% endblock %}
+{% block content %}
+<h2>Candidate Profile</h2>
+
+<div class="row mb-4">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5>Personal Information</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Name:</strong> {{ profile.full_name }}</p>
+                <p><strong>Email:</strong> {{ user.email }}</p>
+                <p><strong>Current Designation:</strong> {{ profile.current_designation or 'Not Mentioned' }}</p>
+                <p><strong>Total Experience:</strong> {{ profile.total_experience_years }} years {{ profile.total_experience_months }} months</p>
+                <p><strong>Location:</strong> {{ profile.current_location or 'Not Mentioned' }}</p>
+                <a href="{% url 'candidates:edit_profile' %}" class="btn btn-outline-primary">Edit Profile</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header"><h5>Resume Status</h5></div>
+            <div class="card-body">
+                {% if resume %}
+                    <p><strong>File:</strong> {{ resume.original_filename }}</p>
+                    <p><strong>Status:</strong> {{ resume.extraction_status }}</p>
+                    <a href="{% url 'candidates:resume_detail' resume.id %}" class="btn btn-primary w-100">View Analysis</a>
+                    <a href="{% url 'delete_resume' resume.id %}" class="btn btn-outline-danger w-100 mt-2" onclick="return confirm('Delete this resume?')">Delete Resume</a>
+                {% else %}
+                    <p class="text-muted">No resume uploaded.</p>
+                    <a href="{% url 'resume_analysis:upload' %}" class="btn btn-primary w-100">Upload Resume</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><h5>Technical Skills</h5></div>
+            <div class="card-body">
+                {% if skill_categories %}
+                    {% for category, skills in skill_categories.items %}
+                        <h6>{{ category }}</h6>
+                        <div class="mb-2">
+                            {% for skill in skills %}
+                                <span class="badge bg-secondary">{{ skill.name }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">No skills extracted yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><h5>Education</h5></div>
+            <div class="card-body">
+                {% for edu in education %}
+                    <p><strong>{{ edu.degree }}</strong> - {{ edu.institution }} ({{ edu.graduation_year or 'N/A' }})</p>
+                {% empty %}
+                    <p class="text-muted">No education data.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header"><h5>Employment History</h5></div>
+            <div class="card-body">
+                {% for emp in employment %}
+                    <div class="mb-3">
+                        <p><strong>{{ emp.designation }}</strong> at {{ emp.company }}</p>
+                        <p>{{ emp.start_date }} to {% if emp.end_date %}{{ emp.end_date }}{% else %}Present{% endif %}</p>
+                    </div>
+                {% empty %}
+                    <p class="text-muted">No employment history.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

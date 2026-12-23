@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}HireTrack - AI-Powered Job Search{% endblock %}
+{% block content %}
+<div class="row text-center py-5">
+    <div class="col-md-8 mx-auto">
+        <h1 class="display-4 fw-bold text-primary mb-4">HireTrack</h1>
+        <p class="lead mb-4">AI-Powered Job Search & Recruitment Research Agent</p>
+        <p class="text-muted mb-5">Upload your resume, get AI-powered career analysis, discover verified job opportunities, and export comprehensive reports.</p>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card p-4 shadow-sm h-100 border-0">
+                    <i class="fas fa-file-import fa-2x text-primary mb-3"></i>
+                    <h5>Upload Resume</h5>
+                    <p class="text-muted">PDF or DOCX - AI extracts your skills, experience, and projects automatically.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-4 shadow-sm h-100 border-0">
+                    <i class="fas fa-robot fa-2x text-primary mb-3"></i>
+                    <h5>AI Analysis</h5>
+                    <p class="text-muted">Get skill gap analysis, job role recommendations, and compatibility scoring.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-4 shadow-sm h-100 border-0">
+                    <i class="fas fa-search fa-2x text-primary mb-3"></i>
+                    <h5>Job Research</h5>
+                    <p class="text-muted">Multi-platform job discovery with verification and duplicate removal.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            {% if user.is_authenticated %}
+                <a href="{% url 'candidates:dashboard' %}" class="btn btn-primary btn-lg px-5">Go to Dashboard</a>
+            {% else %}
+                <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-lg px-5 me-3">Get Started</a>
+                <a href="{% url 'accounts:login' %}" class="btn btn-outline-primary btn-lg px-5">Login</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

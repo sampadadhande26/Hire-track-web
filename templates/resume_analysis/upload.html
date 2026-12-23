@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Upload Resume - HireTrack{% endblock %}
+{% block content %}
+<h2>Upload Resume</h2>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header">
+                <h5>Upload Your Resume</h5>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="mb-4 text-center">
+                        <input type="file" name="resume_file" accept=".pdf,.docx" class="form-control" required>
+                    </div>
+                    <p class="text-muted">Supported formats: PDF, DOCX (max 10 MB)</p>
+                    <button type="submit" class="btn btn-primary w-100 btn-lg">
+                        <i class="fas fa-upload me-2"></i>Upload & Analyze Resume
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header"><h5>What We Extract</h5></div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success me-2"></i>Personal Information</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Technical Skills (13 categories)</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Work Experience</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Education Details</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Projects</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Certifications</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if recent_resumes %}
+<div class="mt-4">
+    <h5>Recent Uploads</h5>
+    <table class="table">
+        <thead>
+            <tr><th>Filename</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+            {% for r in recent_resumes %}
+                <tr>
+                    <td>{{ r.original_filename }}</td>
+                    <td><span class="badge bg-{{ r.extraction_status|yesno:'success,danger' }}">{{ r.extraction_status }}</span></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}

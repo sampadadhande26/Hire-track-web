@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Job Preferences - HireTrack{% endblock %}
+{% block content %}
+<h2>Job Preferences</h2>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header">
+                <h5>Set Your Job Preferences</h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Minimum Expected Package (LPA)</label>
+                        <input type="number" name="min_package_lpa" step="0.5" min="0" class="form-control" 
+                               value="{{ preference.min_package_lpa }}" placeholder="e.g., 4.5" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Preferred Locations</label>
+                        <input type="text" name="preferred_locations" class="form-control" 
+                               value="{% if preference.preferred_locations %}{{ preference.preferred_locations|join:', ' }}{% endif %}" 
+                               placeholder="e.g., Mumbai, Bangalore, Remote India">
+                        <small class="form-text text-muted">Enter locations separated by commas</small>
+                    </div>
+                    <div class="mb-4 form-check">
+                        <input type="checkbox" name="remote_only" class="form-check-input" id="remote_only" {% if preference.remote_only %}checked{% endif %}>
+                        <label class="form-check-label" for="remote_only">Remote only positions</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 btn-lg">Save Preferences</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header"><h5>How Preferences Are Used</h5></div>
+            <div class="card-body">
+                <ul>
+                    <li>Jobs below your minimum package are filtered out</li>
+                    <li>Locations help narrow down search results</li>
+                    <li>Preferences are combined with your resume skills for AI matching</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

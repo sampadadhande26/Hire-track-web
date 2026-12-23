@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+{% block title %}Analytics - HireTrack{% endblock %}
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+{% block content %}
+<h2>Research Analytics</h2>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h5>Total Listings</h5>
+                <p class="display-4">{{ total_listings }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h5>Verified Active</h5>
+                <p class="display-4">{{ verified_active }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <h5>Partially Verified</h5>
+                <p class="display-4">{{ partial_verified }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-dark">
+            <div class="card-body">
+                <h5>Unconfirmed</h5>
+                <p class="display-4">{{ unconfirmed }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><h5>Platform Analytics</h5></div>
+            <div class="card-body">
+                <canvas id="platformChart" width="400"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><h5>Role Distribution</h5></div>
+            <div class="card-body">
+                <canvas id="roleChart" width="400"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><h5>Salary Distribution</h5></div>
+            <div class="card-body">
+                <canvas id="salaryChart" width="400"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><h5>Verification Status</h5></div>
+            <div class="card-body">
+                <canvas id="verificationChart" width="400"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Platform Chart
+    const platformCtx = document.getElementById('platformChart').getContext('2d');
+    new Chart(platformCtx, {
+        type: 'bar',
+        data: {
+            labels: [{% for p in platform_stats %}'{{ p.source }}',{% endfor %}],
+            datasets: [{
+                label: 'Jobs by Platform',
+                data: [{% for p in platform_stats %}{{ p.total }},{% endfor %}],
+                backgroundColor: '#1e3a8a'
+            }]
+        }
+    });
+
+    // Role Chart
+    const roleCtx = document.getElementById('roleChart').getContext('2d');
+    new Chart(roleCtx, {
+        type: 'pie',
+        data: {
+            labels: [{% for r in role_stats %}'{{ r.job_role }}',{% endfor %}],
+            datasets: [{
+                data: [{% for r in role_stats %}{{ r.total }},{% endfor %}],
+                backgroundColor: ['#1e3a8a', '#3b82f6', '#60a5fa', '#93c5fd', '#bfdbfe', '#f59e0b', '#ef4444', '#10b981', '#8b5cf6', '#ec4899']
+            }]
+        }
+    });
+
+    // Salary Chart
+    const salaryCtx = document.getElementById('salaryChart').getContext('2d');
+    new Chart(salaryCtx, {
+        type: 'bar',
+        data: {
+            labels: [{% for s in salary_stats %}'{{ s.label }}',{% endfor %}],
+            datasets: [{
+                label: 'Jobs by Salary Range',
+                data: [{% for s in salary_stats %}{{ s.count }},{% endfor %}],
+                backgroundColor: '#059669'
+            }]
+        }
+    });
+
+    // Verification Chart
+    const verifCtx = document.getElementById('verificationChart').getContext('2d');
+    new Chart(verifCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Verified Active', 'Partially Verified', 'Unconfirmed'],
+            datasets: [{
+                data: [{{ verified_active }}, {{ partial_verified }}, {{ unconfirmed }}],
+                backgroundColor: ['#059669', '#d97706', '#6b7280']
+            }]
+        }
+    });
+</script>
+{% endblock %}

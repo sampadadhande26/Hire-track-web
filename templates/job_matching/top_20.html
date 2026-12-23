@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Top 20 Opportunities - HireTrack{% endblock %}
+{% block content %}
+<h2>Top 20 Job Opportunities</h2>
+
+{% if jobs %}
+<div class="row">
+    {% for job in jobs %}
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">{{ job.job_role }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">{{ job.company }}</h6>
+                <p class="card-text">
+                    <i class="fas fa-map-marker-alt me-1"></i> {{ job.location }}<br>
+                    <i class="fas fa-rupee-sign me-1"></i> {{ job.package }}<br>
+                    <i class="fas fa-hashtag me-1"></i> Score: {{ job.compatibility_score }}/100
+                </p>
+                <span class="badge bg-{{ job.verification_status|yesno:'info,secondary' }}">{{ job.verification_status }}</span>
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'job_matching:job_detail' job.id %}" class="btn btn-primary w-100">View Details</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">
+    No job opportunities found. Start a research search to discover jobs.
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Research Center - HireTrack{% endblock %}
+{% block content %}
+<h2>Research Center</h2>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><h5>Start Research</h5></div>
+            <div class="card-body">
+                <form method="post" action="{% url 'job_search:start_research' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-success w-100 btn-lg">
+                        <i class="fas fa-play me-2"></i>Start Job Research
+                    </button>
+                </form>
+                <p class="text-muted mt-3">Research will search multiple platforms for jobs matching your profile and preferences.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><h5>Search Status</h5></div>
+            <div class="card-body">
+                {% if batches %}
+                    {% for batch in batches %}
+                        <div class="mb-3">
+                            <p><strong>{{ batch.name }}</strong></p>
+                            <p>Status: <span class="badge bg-{% if batch.status == 'completed' %}success{% elif batch.status == 'running' %}primary{% else %}warning{% endif %}">{{ batch.status }}</span></p>
+                            <p>Progress: {{ batch.current_batch_number }} / {{ batch.total_batches }}</p>
+                            <p>Found: {{ batch.total_listings_discovered }} listings, {{ batch.unique_vacancies_retained }} unique, {{ batch.duplicates_removed }} duplicates</p>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">No research batches yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if batches %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header"><h5>Recent Batches</h5></div>
+            <div class="card-body">
+                <table class="table table-sm">
+                    <thead>
+                        <tr><th>Batch Name</th><th>Status</th><th>Listings</th><th>Unique</th><th>Duplicates</th><th>Created</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for batch in batches %}
+                        <tr>
+                            <td>{{ batch.name }}</td>
+                            <td>{{ batch.status }}</td>
+                            <td>{{ batch.total_listings_discovered }}</td>
+                            <td>{{ batch.unique_vacancies_retained }}</td>
+                            <td>{{ batch.duplicates_removed }}</td>
+                            <td>{{ batch.created_at }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

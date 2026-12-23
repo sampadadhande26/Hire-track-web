@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Job Eligibility - HireTrack{% endblock %}
+{% block content %}
+<h2>Job Eligibility Matrix</h2>
+
+{% if eligible_roles %}
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Job Title</th>
+                <th>Match %</th>
+                <th>Matching Skills</th>
+                <th>Skill Gaps</th>
+                <th>Status</th>
+                <th>Recommendation</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for role in eligible_roles %}
+            <tr>
+                <td><strong>{{ role.job_title }}</strong></td>
+                <td>
+                    <div class="progress" style="height: 20px;">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: {{ role.match_percentage }}%"></div>
+                    </div>
+                    {{ role.match_percentage }}%
+                </td>
+                <td>
+                    {% for skill in role.matching_skills %}
+                        <span class="badge bg-success">{{ skill }}</span>
+                    {% endfor %}
+                </td>
+                <td>
+                    {% for gap in role.skill_gaps %}
+                        <span class="badge bg-warning">{{ gap }}</span>
+                    {% endfor %}
+                </td>
+                <td><span class="badge bg-{{ role.eligibility_status|yesno:'info,warning' }}">{{ role.eligibility_status }}</span></td>
+                <td>{{ role.recommendation }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="alert alert-info">
+    No eligible job roles found. Please upload and analyze your resume first to generate job recommendations.
+    <br>
+    <a href="{% url 'resume_analysis:upload' %}" class="btn btn-primary">Upload Resume</a>
+</div>
+{% endif %}
+{% endblock %}

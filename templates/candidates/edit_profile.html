@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Edit Profile - HireTrack{% endblock %}
+{% block content %}
+<h2>Edit Profile</h2>
+<form method="post">
+    {% csrf_token %}
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label class="form-label">Current Designation</label>
+                <input type="text" name="current_designation" class="form-control" value="{{ profile.current_designation }}">
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label class="form-label">Total Experience (Years)</label>
+                <input type="number" name="total_experience_years" class="form-control" value="{{ profile.total_experience_years }}">
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label class="form-label">Experience (Months)</label>
+                <input type="number" name="total_experience_months" class="form-control" value="{{ profile.total_experience_months }}">
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label class="form-label">Current Location</label>
+                <input type="text" name="current_location" class="form-control" value="{{ profile.current_location }}">
+            </div>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+    <a href="{% url 'candidates:profile' %}" class="btn btn-outline-secondary">Cancel</a>
+</form>
+{% endblock %}

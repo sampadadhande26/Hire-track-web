@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Verify Job - HireTrack{% endblock %}
+{% block content %}
+<h2>Job Verification</h2>
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header"><h4>{{ vacancy.job_role }}</h4></div>
+            <div class="card-body">
+                <p><strong>Company:</strong> {{ vacancy.company }}</p>
+                <p><strong>Location:</strong> {{ vacancy.location }}</p>
+                <p><strong>Package:</strong> {{ vacancy.package }}</p>
+                <p><strong>Application Link:</strong> <a href="{{ vacancy.application_link }}" target="_blank">{{ vacancy.application_link }}</a></p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Verification Status</label>
+                        <select name="status" class="form-select">
+                            <option value="verified_active" {% if verification.status == 'verified_active' %}selected{% endif %}>Verified Active</option>
+                            <option value="partial" {% if verification.status == 'partial' %}selected{% endif %}>Active - Partially Verified</option>
+                            <option value="unconfirmed" {% if verification.status == 'unconfirmed' %}selected{% endif %}>Unconfirmed</option>
+                            <option value="expired" {% if verification.status == 'expired' %}selected{% endif %}>Expired</option>
+                        </select>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" name="company_verified" class="form-check-input" {% if verification.company_verified %}checked{% endif %}>
+                        <label class="form-check-label">Company Verified</label>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" name="location_verified" class="form-check-input" {% if verification.location_verified %}checked{% endif %}>
+                        <label class="form-check-label">Location Verified</label>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" name="application_available" class="form-check-input" {% if verification.application_available %}checked{% endif %}>
+                        <label class="form-check-label">Application Available</label>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Evidence</label>
+                        <textarea name="evidence" class="form-control">{{ verification.verification_evidence }}</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Verification</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

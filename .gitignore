@@ -1,0 +1,49 @@
+# Django
+*.log
+*.pot
+*.pyc
+__pycache__/
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+
+# Build
+*.egg-info/
+dist/
+build/
+
+
+# Nested cloned repositories
+Hire-track-/
+Hire-track-web/
+
+# Temporary output files
+makemig_out.txt
+makemigrations_output.txt
+migrate_output.txt
+pip_output.txt
+server_out.txt
+
+# Database temporary files
+db.sqlite3-journal

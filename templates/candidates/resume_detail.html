@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}Resume Analysis - HireTrack{% endblock %}
+{% block content %}
+<h2>Resume Analysis</h2>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><h5>Resume File</h5></div>
+            <div class="card-body">
+                <p><strong>Filename:</strong> {{ resume.original_filename }}</p>
+                <p><strong>Type:</strong> {{ resume.file_type }}</p>
+                <p><strong>Status:</strong> <span class="badge bg-{{ resume.extraction_status|yesno:'success,danger' }}">{{ resume.extraction_status }}</span></p>
+                {% if parsed_data %}
+                    <a href="{% url 'resume_analysis:ai_analyze' resume.id %}" class="btn btn-primary">Re-run AI Analysis</a>
+                {% else %}
+                    <a href="{% url 'resume_analysis:ai_analyze' resume.id %}" class="btn btn-primary">Run AI Analysis</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><h5>Extracted Text Preview</h5></div>
+            <div class="card-body">
+                <pre class="small">{{ resume.extracted_text|truncatechars:500 }}</pre>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if parsed_data %}
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><h5>Personal Information</h5></div>
+            <div class="card-body">
+                <p><strong>Name:</strong> {{ parsed_data.full_name or 'Not Mentioned' }}</p>
+                <p><strong>Email:</strong> {{ parsed_data.email or 'Not Mentioned' }}</p>
+                <p><strong>Phone:</strong> {{ parsed_data.phone or 'Not Mentioned' }}</p>
+                <p><strong>Current Designation:</strong> {{ parsed_data.current_designation or 'Not Mentioned' }}</p>
+                <p><strong>Total Experience:</strong> {{ parsed_data.total_experience or 'Not Mentioned' }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><h5>Skills by Category</h5></div>
+            <div class="card-body">
+                {% if parsed_data.skills_data %}
+                    {% for category, skills in parsed_data.skills_data.items %}
+                        {% if skills %}
+                            <h6>{{ category|replace:"_":" "|title }}</h6>
+                            <div class="mb-2">
+                                {% for skill in skills %}
+                                    <span class="badge bg-info">{{ skill }}</span>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">No skills data available.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header"><h5>Projects</h5></div>
+            <div class="card-body">
+                {% if parsed_data.project_data %}
+                    {% for proj in parsed_data.project_data %}
+                        <div class="mb-3">
+                            <h6>{{ proj.name }}</h6>
+                            <p>{{ proj.description|truncatechars:200 }}</p>
+                            <small>Technologies: {{ proj.technologies|join:", " }}</small>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">No projects found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

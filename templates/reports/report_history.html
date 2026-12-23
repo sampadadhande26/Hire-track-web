@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Report History - HireTrack{% endblock %}
+{% block content %}
+<h2>Report History</h2>
+{% if reports %}
+<table class="table table-striped">
+    <thead>
+        <tr><th>Report ID</th><th>Total Jobs</th><th>Generated At</th></tr>
+    </thead>
+    <tbody>
+        {% for report in reports %}
+        <tr>
+            <td>{{ report.id }}</td>
+            <td>{{ report.total_jobs }}</td>
+            <td>{{ report.generated_at }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">No reports generated yet.</div>
+{% endif %}
+{% endblock %}

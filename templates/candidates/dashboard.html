@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - HireTrack{% endblock %}
+{% block content %}
+<h2>Candidate Dashboard</h2>
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h5>Resume Status</h5>
+                <p class="display-4">{{ resume|yesno:'Parsed,Not Uploaded' }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <h5>Matching Opportunities</h5>
+                <p class="display-4">{{ total_jobs }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h5>Verified Jobs</h5>
+                <p class="display-4">{{ verified_jobs }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-dark">
+            <div class="card-body">
+                <h5>Preferences Set</h5>
+                <p class="display-4">{{ preferences|yesno:'Yes,No' }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><h5>Quick Actions</h5></div>
+            <div class="card-body">
+                {% if not resume %}
+                    <a href="{% url 'resume_analysis:upload' %}" class="btn btn-primary">Upload Resume</a>
+                {% else %}
+                    <a href="{% url 'candidates:resume_detail' resume.id %}" class="btn btn-primary">View Resume Analysis</a>
+                {% endif %}
+                {% if not preferences %}
+                    <a href="{% url 'job_preferences:set_preferences' %}" class="btn btn-info">Set Job Preferences</a>
+                {% else %}
+                    <a href="{% url 'job_preferences:set_preferences' %}" class="btn btn-info">Update Preferences</a>
+                {% endif %}
+                <a href="{% url 'job_search:research_center' %}" class="btn btn-success">Start Research</a>
+                <a href="{% url 'job_matching:top_20' %}" class="btn btn-outline-primary">View Top 20</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><h5>Recent Activity</h5></div>
+            <div class="card-body">
+                {% if user_scores %}
+                    <table class="table table-sm">
+                        <thead>
+                            <tr><th>Job Role</th><th>Score</th></tr>
+                        </thead>
+                        <tbody>
+                            {% for score in user_scores %}
+                                <tr>
+                                    <td>{{ score.job.job_role }}</td>
+                                    <td>{{ score.total_score }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p class="text-muted">No matching scores yet. Start research to see matches.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

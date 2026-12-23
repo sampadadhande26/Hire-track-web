@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Reports - HireTrack{% endblock %}
+{% block content %}
+<h2>Download Excel Report</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header">
+                <h5>Generate Report</h5>
+            </div>
+            <div class="card-body">
+                <p>Generate a comprehensive Excel workbook containing:</p>
+                <ul>
+                    <li>Candidate Profile</li>
+                    <li>All Opportunities</li>
+                    <li>Top 20 Recommendations</li>
+                    <li>Search Log</li>
+                    <li>Platform Analytics</li>
+                    <li>Salary Analytics</li>
+                    <li>Verification Summary</li>
+                </ul>
+                {% if has_jobs %}
+                    <form method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-success w-100 btn-lg">
+                            <i class="fas fa-file-excel me-2"></i>Download Excel Report
+                        </button>
+                    </form>
+                {% else %}
+                    <div class="alert alert-warning">
+                        No job data available. Please run a research search first.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><h5>Report Statistics</h5></div>
+            <div class="card-body">
+                <p><strong>Total Jobs in Database:</strong> {{ total_jobs }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
